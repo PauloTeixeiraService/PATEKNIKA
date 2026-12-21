@@ -1,5 +1,6 @@
 # Pateknika - Relatório de Assistência Técnica
 
+
 Aplicação única, moderna e ultra-leve desenvolvida para geração de relatórios de assistência técnica da **Pateknika** e envio aos clientes.
 
 Totalmente compatível com **GitHub Pages** (100% estático, sem necessidade de servidores Node.js ou Vercel ativos).

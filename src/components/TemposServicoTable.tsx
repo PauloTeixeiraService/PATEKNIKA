@@ -69,7 +69,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
                     <td className="py-2 px-3">
                       <input
                         type="date"
-                        className="w-full bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-pateknika-green outline-none"
+                        className="w-full bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-blue-500 outline-none"
                         value={tempo.data}
                         onChange={(e) => updateTempo(index, 'data', e.target.value)}
                       />
@@ -77,7 +77,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
                     <td className="py-2 px-3 text-center">
                       <input
                         type="time"
-                        className="bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-pateknika-green outline-none text-center"
+                        className="bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-blue-500 outline-none text-center"
                         value={tempo.inicio}
                         onChange={(e) => updateTempo(index, 'inicio', e.target.value)}
                       />
@@ -85,7 +85,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
                     <td className="py-2 px-3 text-center">
                       <input
                         type="time"
-                        className="bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-pateknika-green outline-none text-center"
+                        className="bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-blue-500 outline-none text-center"
                         value={tempo.fim}
                         onChange={(e) => updateTempo(index, 'fim', e.target.value)}
                       />
@@ -97,7 +97,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
                       <input
                         type="number"
                         min="0"
-                        className="w-20 bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-pateknika-green outline-none text-right"
+                        className="w-20 bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-blue-500 outline-none text-right"
                         value={tempo.kmIda}
                         onChange={(e) => updateTempo(index, 'kmIda', Number(e.target.value))}
                       />
@@ -106,7 +106,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
                       <input
                         type="number"
                         min="0"
-                        className="w-20 bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-pateknika-green outline-none text-right"
+                        className="w-20 bg-transparent border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-blue-500 outline-none text-right"
                         value={tempo.kmVolta}
                         onChange={(e) => updateTempo(index, 'kmVolta', Number(e.target.value))}
                       />
@@ -129,7 +129,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
             <tfoot className="bg-gray-50 border-t-2 border-gray-200 font-semibold text-xs text-gray-800">
               <tr>
                 <td colSpan={3} className="py-2.5 px-3">Total:</td>
-                <td className="py-2.5 px-3 text-center text-pateknika-green-dark">{totalHoras} h</td>
+                <td className="py-2.5 px-3 text-center text-blue-700 font-bold">{totalHoras} h</td>
                 <td className="py-2.5 px-3 text-right">{totalKmIda} km</td>
                 <td className="py-2.5 px-3 text-right">{totalKmVolta} km</td>
                 <td></td>
@@ -142,7 +142,7 @@ export const TemposServicoTable: React.FC<Props> = ({ tempos, onChange }) => {
       <div className="mt-2.5 flex justify-end">
         <button
           onClick={addTempo}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-pateknika-green-dark bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors"
         >
           <Plus size={15} /> Adicionar Registo de Tempo
         </button>

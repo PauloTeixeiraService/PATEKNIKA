@@ -137,25 +137,30 @@ export function App() {
       const pdfBlob = doc.output('blob');
       const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
-      // 1. If custom API URL (e.g. Vercel backend / Cloudflare Worker) is provided
-      if (emailSettings.customApiUrl && emailSettings.customApiUrl.trim() !== '') {
-        const formData = new FormData();
-        formData.append('file', pdfFile);
-        formData.append('email', invoice.cliente.email);
-        if (emailSettings.defaultEmail) {
-          formData.append('cc', emailSettings.defaultEmail);
-        }
+      // 1. Send via Google Apps Script (100% Free, directly through Paulo Teixeira's Gmail!)
+      if (emailSettings.googleScriptUrl && emailSettings.googleScriptUrl.trim() !== '') {
+        const base64Data = doc.output('datauristring').split(',')[1];
 
-        const resp = await fetch(emailSettings.customApiUrl, {
+        const payload = {
+          to: invoice.cliente.email,
+          clientName: invoice.cliente.nome || 'Estimado(a) Cliente',
+          reportNumber: invNum,
+          cc: emailSettings.defaultEmail || 'pauloteixeira.servicos99@gmail.com',
+          fileName: fileName,
+          pdfBase64: base64Data,
+        };
+
+        // Note: Google Apps Script Web Apps require mode: 'no-cors' or following redirects
+        await fetch(emailSettings.googleScriptUrl.trim(), {
           method: 'POST',
-          body: formData,
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload),
+          mode: 'no-cors',
         });
 
-        if (!resp.ok) {
-          throw new Error(`Servidor respondeu com código ${resp.status}`);
-        }
-
-        showAlert(`Relatório enviado com sucesso via API para ${invoice.cliente.email}!`);
+        showAlert(`Relatório enviado com sucesso via Gmail para ${invoice.cliente.email}!`);
         return;
       }
 

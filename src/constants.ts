@@ -47,7 +47,8 @@ export const defaultEmailSettings: IEmailSettings = {
   serviceId: '',
   templateId: '',
   publicKey: '',
-  defaultEmail: 'pauloteixeira.servicos99@gmail.com'
+  defaultEmail: 'pauloteixeira.servicos99@gmail.com',
+  customApiUrl: ''
 };
 
 export const PATEKNIKA_FOOTER_TEXT = 

@@ -33,7 +33,7 @@ export const DialogCliente: React.FC<Props> = ({ open, cliente: initial, onClose
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Nome / Empresa</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.nome}
               onChange={(e) => setData({ ...data, nome: e.target.value })}
               placeholder="Ex: Cerâmica do Vale Lda"
@@ -44,7 +44,7 @@ export const DialogCliente: React.FC<Props> = ({ open, cliente: initial, onClose
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">NIF</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.NIF}
               onChange={(e) => setData({ ...data, NIF: e.target.value })}
               placeholder="Ex: 501234567"
@@ -55,7 +55,7 @@ export const DialogCliente: React.FC<Props> = ({ open, cliente: initial, onClose
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">E-Mail</label>
             <input
               type="email"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.email}
               onChange={(e) => setData({ ...data, email: e.target.value })}
               placeholder="cliente@exemplo.pt"
@@ -66,7 +66,7 @@ export const DialogCliente: React.FC<Props> = ({ open, cliente: initial, onClose
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Morada</label>
             <textarea
               rows={2}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.morada}
               onChange={(e) => setData({ ...data, morada: e.target.value })}
               placeholder="Rua, Código Postal, Localidade"
@@ -86,7 +86,7 @@ export const DialogCliente: React.FC<Props> = ({ open, cliente: initial, onClose
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Cliente
           </button>

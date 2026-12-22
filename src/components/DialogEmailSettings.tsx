@@ -23,7 +23,7 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
       <div className="bg-white rounded-lg shadow-xl w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
           <div className="flex items-center gap-2">
-            <Mail className="text-pateknika-green" size={22} />
+            <Mail className="text-blue-600" size={22} />
             <h3 className="text-lg font-bold text-gray-800">Configuração de Envio por E-mail</h3>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
@@ -44,7 +44,7 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">E-mail de Notificação (CC / Técnico)</label>
             <input
               type="email"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.defaultEmail}
               onChange={(e) => setData({ ...data, defaultEmail: e.target.value })}
               placeholder="pauloteixeira.servicos99@gmail.com"
@@ -56,7 +56,7 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
               <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">EmailJS Service ID</label>
               <input
                 type="text"
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm font-mono"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-mono"
                 value={data.serviceId}
                 onChange={(e) => setData({ ...data, serviceId: e.target.value })}
                 placeholder="service_xxx"
@@ -67,7 +67,7 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
               <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">EmailJS Template ID</label>
               <input
                 type="text"
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm font-mono"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-mono"
                 value={data.templateId}
                 onChange={(e) => setData({ ...data, templateId: e.target.value })}
                 placeholder="template_xxx"
@@ -79,7 +79,7 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">EmailJS Public Key</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm font-mono"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-mono"
               value={data.publicKey}
               onChange={(e) => setData({ ...data, publicKey: e.target.value })}
               placeholder="pk_xxx..."
@@ -100,7 +100,7 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Configuração
           </button>

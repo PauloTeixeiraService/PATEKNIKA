@@ -33,7 +33,7 @@ export const DialogServicosEfetuados: React.FC<Props> = ({ open, servicos: initi
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Descrição do Serviço</label>
             <textarea
               rows={4}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.descricaoServico || ''}
               onChange={(e) => setData({ ...data, descricaoServico: e.target.value })}
               placeholder="Descreva as operações efetuadas, reparações, afinações..."
@@ -44,7 +44,7 @@ export const DialogServicosEfetuados: React.FC<Props> = ({ open, servicos: initi
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Máquina Operacional?</label>
               <select
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm bg-white"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white"
                 value={data.maquinaOperacional || 'Sim'}
                 onChange={(e) => setData({ ...data, maquinaOperacional: e.target.value })}
               >
@@ -57,7 +57,7 @@ export const DialogServicosEfetuados: React.FC<Props> = ({ open, servicos: initi
             <div>
               <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Permanecem Serviços Pendentes?</label>
               <select
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm bg-white"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white"
                 value={data.permanecemServicosPendentes || 'Não'}
                 onChange={(e) => setData({ ...data, permanecemServicosPendentes: e.target.value })}
               >
@@ -81,7 +81,7 @@ export const DialogServicosEfetuados: React.FC<Props> = ({ open, servicos: initi
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Serviços
           </button>

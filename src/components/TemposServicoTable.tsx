@@ -1,7 +1,7 @@
 import React from 'react';
 import { ITempo } from '../types';
 import { calculateHours } from '../pdfGenerator';
-import { Plus, Trash2, Clock } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 
 interface Props {
   tempos: ITempo[];

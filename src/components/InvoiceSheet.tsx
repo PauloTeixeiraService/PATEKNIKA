@@ -239,12 +239,6 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
         </div>
       </div>
 
-      {/* Registo de Tempos de Serviço Heading */}
-      <div className="my-6">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2.5">
-          Horas de Serviço a Registar
-        </h3>
-      </div>
 
       {/* Observações Field */}
       <div className="my-6 pt-4 border-t border-gray-200">

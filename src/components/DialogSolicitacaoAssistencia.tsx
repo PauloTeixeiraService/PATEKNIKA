@@ -33,17 +33,17 @@ export const DialogSolicitacaoAssistencia: React.FC<Props> = ({ open, solicitaca
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Nome do Requerente</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.nomeRequerente || ''}
               onChange={(e) => setData({ ...data, nomeRequerente: e.target.value })}
-              placeholder="Ex: Engenheiro Carlos Silva"
+              placeholder="Ex: Carlos Silva"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Realizado por Via</label>
             <select
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm bg-white"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white"
               value={data.realizadoVia || 'Telefone'}
               onChange={(e) => setData({ ...data, realizadoVia: e.target.value })}
             >
@@ -57,7 +57,7 @@ export const DialogSolicitacaoAssistencia: React.FC<Props> = ({ open, solicitaca
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Descrição do Pedido</label>
             <textarea
               rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.descricaoPedido || ''}
               onChange={(e) => setData({ ...data, descricaoPedido: e.target.value })}
               placeholder="Descreva a avaria ou serviço solicitado..."
@@ -77,7 +77,7 @@ export const DialogSolicitacaoAssistencia: React.FC<Props> = ({ open, solicitaca
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Solicitação
           </button>

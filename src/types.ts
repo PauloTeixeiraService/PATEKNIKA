@@ -57,9 +57,6 @@ export interface IInvoice {
 }
 
 export interface IEmailSettings {
-  serviceId: string;
-  templateId: string;
-  publicKey: string;
+  googleScriptUrl?: string;
   defaultEmail: string;
-  customApiUrl?: string;
 }

@@ -18,7 +18,7 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
   const hasValidacoes = Boolean(invoice.validacoes.nomePessoa || invoice.validacoes.validadoEm);
 
   return (
-    <div className="bg-white rounded-lg shadow-lg border border-gray-200 w-full max-w-4xl mx-auto p-6 md:p-10 text-gray-800 transition-all">
+    <div className="bg-white rounded-lg shadow-xl border border-gray-200 w-full max-w-4xl mx-auto p-6 md:p-10 text-gray-800 transition-all">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-gray-200 gap-4">
         <div>
@@ -35,7 +35,7 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
         </div>
 
         <div className="text-right self-end sm:self-auto">
-          <span className="inline-block bg-pateknika-green text-white font-bold text-sm tracking-wider px-3 py-1 rounded">
+          <span className="inline-block bg-blue-600 text-white font-bold text-sm tracking-wider px-3.5 py-1.5 rounded shadow-sm">
             RELATÓRIO DE ASSISTÊNCIA
           </span>
           <p className="text-xs text-gray-500 mt-1.5">
@@ -51,11 +51,11 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
           {/* CLIENTE */}
           <div
             onClick={() => onEditSection('cliente')}
-            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-pateknika-green hover:bg-green-50/30 transition-all cursor-pointer relative group"
+            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer relative group"
           >
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green">Cliente</h3>
-              <span className="text-xs text-gray-400 group-hover:text-pateknika-green flex items-center gap-1 font-medium">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">Cliente</h3>
+              <span className="text-xs text-gray-400 group-hover:text-blue-600 flex items-center gap-1 font-medium">
                 <Edit3 size={13} /> Editar
               </span>
             </div>
@@ -74,11 +74,11 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
           {/* EQUIPAMENTO */}
           <div
             onClick={() => onEditSection('equipamento')}
-            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-pateknika-green hover:bg-green-50/30 transition-all cursor-pointer relative group"
+            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer relative group"
           >
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green">Equipamento</h3>
-              <span className="text-xs text-gray-400 group-hover:text-pateknika-green flex items-center gap-1 font-medium">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">Equipamento</h3>
+              <span className="text-xs text-gray-400 group-hover:text-blue-600 flex items-center gap-1 font-medium">
                 <Edit3 size={13} /> Editar
               </span>
             </div>
@@ -112,11 +112,11 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
           {/* SOLICITAÇÃO DE ASSISTÊNCIA */}
           <div
             onClick={() => onEditSection('solicitacao')}
-            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-pateknika-green hover:bg-green-50/30 transition-all cursor-pointer relative group"
+            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer relative group"
           >
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green">Solicitação de Assistência</h3>
-              <span className="text-xs text-gray-400 group-hover:text-pateknika-green flex items-center gap-1 font-medium">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">Solicitação de Assistência</h3>
+              <span className="text-xs text-gray-400 group-hover:text-blue-600 flex items-center gap-1 font-medium">
                 <Edit3 size={13} /> Editar
               </span>
             </div>
@@ -145,11 +145,11 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
           {/* VALIDAÇÕES */}
           <div
             onClick={() => onEditSection('validacoes')}
-            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-pateknika-green hover:bg-green-50/30 transition-all cursor-pointer relative group"
+            className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer relative group"
           >
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green">Validações</h3>
-              <span className="text-xs text-gray-400 group-hover:text-pateknika-green flex items-center gap-1 font-medium">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">Validações</h3>
+              <span className="text-xs text-gray-400 group-hover:text-blue-600 flex items-center gap-1 font-medium">
                 <Edit3 size={13} /> Editar
               </span>
             </div>
@@ -176,11 +176,11 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
         {/* SERVIÇOS EFETUADOS */}
         <div
           onClick={() => onEditSection('servicos')}
-          className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-pateknika-green hover:bg-green-50/30 transition-all cursor-pointer relative group"
+          className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer relative group"
         >
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green">Serviços Efetuados</h3>
-            <span className="text-xs text-gray-400 group-hover:text-pateknika-green flex items-center gap-1 font-medium">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">Serviços Efetuados</h3>
+            <span className="text-xs text-gray-400 group-hover:text-blue-600 flex items-center gap-1 font-medium">
               <Edit3 size={13} /> Editar
             </span>
           </div>
@@ -210,11 +210,11 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
         {/* MATERIAIS */}
         <div
           onClick={() => onEditSection('materiais')}
-          className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-pateknika-green hover:bg-green-50/30 transition-all cursor-pointer relative group"
+          className="p-4 rounded-lg border-2 border-dashed border-gray-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer relative group"
         >
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green">Materiais</h3>
-            <span className="text-xs text-gray-400 group-hover:text-pateknika-green flex items-center gap-1 font-medium">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">Materiais</h3>
+            <span className="text-xs text-gray-400 group-hover:text-blue-600 flex items-center gap-1 font-medium">
               <Edit3 size={13} /> Editar
             </span>
           </div>
@@ -239,17 +239,16 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
         </div>
       </div>
 
-      {/* Registo de Tempos de Serviço */}
+      {/* Registo de Tempos de Serviço Heading */}
       <div className="my-6">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green mb-2.5">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2.5">
           Horas de Serviço a Registar
         </h3>
-        {/* Child table is rendered in parent App.tsx */}
       </div>
 
       {/* Observações Field */}
       <div className="my-6 pt-4 border-t border-gray-200">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-pateknika-green mb-2">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
           Observações Adicionais
         </h3>
         <textarea
@@ -257,7 +256,7 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
           value={invoice.observacoes}
           onChange={(e) => onEditSection('obs:' + e.target.value)}
           placeholder="Escreva notas, observações ou recomendações adicionais para o cliente..."
-          className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm text-gray-700"
+          className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm text-gray-700"
         />
       </div>
 

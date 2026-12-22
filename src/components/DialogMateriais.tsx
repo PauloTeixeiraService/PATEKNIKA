@@ -33,7 +33,7 @@ export const DialogMateriais: React.FC<Props> = ({ open, materiais: initial, onC
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Material Aplicado</label>
             <textarea
               rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.materialAplicado || ''}
               onChange={(e) => setData({ ...data, materialAplicado: e.target.value })}
               placeholder="Peças, componentes ou materiais substituídos/utilizados..."
@@ -44,7 +44,7 @@ export const DialogMateriais: React.FC<Props> = ({ open, materiais: initial, onC
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Material para Orçamentar</label>
             <textarea
               rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.materialParaOrcamentar || ''}
               onChange={(e) => setData({ ...data, materialParaOrcamentar: e.target.value })}
               placeholder="Peças ou materiais a cotar/encomendar futuramente..."
@@ -64,7 +64,7 @@ export const DialogMateriais: React.FC<Props> = ({ open, materiais: initial, onC
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Materiais
           </button>

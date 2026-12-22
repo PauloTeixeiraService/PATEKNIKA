@@ -122,10 +122,14 @@ export function App() {
       const blob = doc.output('blob');
       const url = URL.createObjectURL(blob);
 
-      // On mobile devices (iOS/Android), iframes cannot render blob PDFs reliably.
-      // Opening in a new tab/window uses the device's native PDF viewer.
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      if (isMobile) {
+      // Mobile detection checking userAgent, maxTouchPoints, and viewport width
+      // (Handles mobile devices even when "Desktop site" / "Request desktop website" is toggled!)
+      const isTouchOrMobile =
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints && navigator.maxTouchPoints > 1) ||
+        window.innerWidth < 1024;
+
+      if (isTouchOrMobile) {
         window.open(url, '_blank');
         return;
       }
@@ -299,108 +303,108 @@ export function App() {
             </div>
           </div>
 
-          {/* Floating Actions Sidebar - Preserving Original Circular Buttons */}
-          <div className="w-full lg:w-auto lg:sticky lg:top-8 flex flex-row lg:flex-col items-center justify-center gap-4 bg-white/90 backdrop-blur p-4 rounded-2xl shadow-xl border border-gray-200">
+          {/* Floating Actions Sidebar - Responsive tray for mobile and sticky column for desktop */}
+          <div className="w-full lg:w-auto lg:sticky lg:top-8 flex flex-row lg:flex-col items-center justify-between sm:justify-center gap-1.5 sm:gap-3 lg:gap-4 bg-white/95 backdrop-blur px-2.5 py-3 sm:p-4 rounded-2xl shadow-xl border border-gray-200">
             {/* Limpar (Slate) */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={handleReset}
                 title="Limpar formulário"
-                className="w-14 h-14 rounded-full bg-[#778899] text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#778899] text-white flex items-center justify-center shadow-md lg:shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
-                <Trash2 size={24} />
+                <Trash2 className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
               </button>
-              <span className="text-[11px] font-semibold text-gray-700 mt-1">Limpar</span>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 mt-1">Limpar</span>
             </div>
 
             {/* Guardar Rascunho (Primary Blue) */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={handleGuardarRascunho}
                 title="Guardar Rascunho"
-                className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md lg:shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
-                <Save size={24} />
+                <Save className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
               </button>
-              <span className="text-[11px] font-semibold text-gray-700 mt-1">Guardar</span>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 mt-1">Guardar</span>
             </div>
 
             {/* Carregar Rascunho (Yellow #ffcb2f) */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={handleCarregarRascunho}
                 title="Carregar Rascunho"
-                className="w-14 h-14 rounded-full bg-[#ffcb2f] text-gray-900 flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#ffcb2f] text-gray-900 flex items-center justify-center shadow-md lg:shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
-                <FolderOpen size={24} />
+                <FolderOpen className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
               </button>
-              <span className="text-[11px] font-semibold text-gray-700 mt-1">Carregar</span>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 mt-1">Carregar</span>
             </div>
 
             {/* Pré-visualizar PDF (Sky/Indigo Blue) */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={handlePreviewPDF}
                 title="Pré-visualizar PDF"
-                className="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-md lg:shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
-                <Eye size={24} />
+                <Eye className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
               </button>
-              <span className="text-[11px] font-semibold text-gray-700 mt-1">Pré-ver</span>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 mt-1">Pré-ver</span>
             </div>
 
             {/* Download PDF (Slate #475569) */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={handleDownloadPDF}
                 title="Download PDF"
-                className="w-14 h-14 rounded-full bg-[#475569] text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#475569] text-white flex items-center justify-center shadow-md lg:shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
-                <Download size={24} />
+                <Download className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
               </button>
-              <span className="text-[11px] font-semibold text-gray-700 mt-1">PDF</span>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 mt-1">PDF</span>
             </div>
 
             {/* Enviar Registo (Crimson Red #a91b38) */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={handleSendEmail}
                 disabled={isSending}
                 title="Enviar por E-mail"
-                className={`w-14 h-14 rounded-full bg-[#a91b38] text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all ${
+                className={`w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#a91b38] text-white flex items-center justify-center shadow-md lg:shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all ${
                   isSending ? 'opacity-50 cursor-not-allowed animate-pulse' : ''
                 }`}
               >
-                <Send size={24} />
+                <Send className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
               </button>
-              <span className="text-[11px] font-semibold text-gray-700 mt-1">
-                {isSending ? 'A enviar...' : 'Enviar'}
+              <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 mt-1">
+                {isSending ? 'Envio...' : 'Enviar'}
               </span>
             </div>
 
             <div className="w-8 h-px bg-gray-200 my-1 hidden lg:block"></div>
 
             {/* Configurar E-mail */}
-            <div className="relative group flex flex-col items-center">
+            <div className="relative group flex flex-col items-center flex-1 sm:flex-initial">
               <button
                 onClick={() => setOpenModal('emailSettings')}
                 title="Configurações de E-mail"
-                className="w-11 h-11 rounded-full bg-gray-100 text-gray-600 hover:text-blue-600 hover:bg-gray-200 flex items-center justify-center shadow border border-gray-200 transition-all"
+                className="w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-gray-100 text-gray-600 hover:text-blue-600 hover:bg-gray-200 flex items-center justify-center shadow border border-gray-200 transition-all"
               >
-                <Settings size={20} />
+                <Settings className="w-4 h-4 lg:w-5 lg:h-5" />
               </button>
-              <span className="text-[10px] text-gray-500 mt-0.5">Definições</span>
+              <span className="text-[9px] sm:text-[10px] text-gray-500 mt-0.5">Defin.</span>
             </div>
           </div>
         </div>
       </main>
 
-      {/* PDF Preview Modal (Desktop) */}
+      {/* PDF Preview Modal */}
       {previewPdfUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-3 border-b border-gray-200 bg-gray-50">
-              <h3 className="font-bold text-gray-800 text-sm">Pré-visualização do Relatório (PDF Original)</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 sm:p-4">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-5xl h-[92vh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gray-200 bg-gray-50 shrink-0">
+              <h3 className="font-bold text-gray-800 text-xs sm:text-sm">Pré-visualização do Relatório (PDF)</h3>
               <div className="flex items-center gap-2">
                 <a
                   href={previewPdfUrl}
@@ -421,11 +425,31 @@ export function App() {
                 </button>
               </div>
             </div>
-            <iframe
-              src={previewPdfUrl}
-              className="w-full h-full border-none"
-              title="PDF Preview"
-            />
+            <div className="w-full flex-1 relative bg-gray-200">
+              <object
+                data={previewPdfUrl}
+                type="application/pdf"
+                className="w-full h-full"
+              >
+                <iframe
+                  src={previewPdfUrl}
+                  className="w-full h-full border-none"
+                  title="PDF Preview"
+                >
+                  <div className="p-6 text-center">
+                    <p className="text-gray-600 mb-3">O seu dispositivo não suporta pré-visualização integrada de PDF.</p>
+                    <a
+                      href={previewPdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block px-4 py-2 bg-blue-600 text-white rounded font-medium text-sm"
+                    >
+                      Abrir PDF diretamente
+                    </a>
+                  </div>
+                </iframe>
+              </object>
+            </div>
           </div>
         </div>
       )}

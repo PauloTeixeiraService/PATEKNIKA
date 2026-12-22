@@ -61,4 +61,5 @@ export interface IEmailSettings {
   templateId: string;
   publicKey: string;
   defaultEmail: string;
+  customApiUrl?: string;
 }

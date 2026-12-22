@@ -35,7 +35,7 @@ export const DialogEquipamento: React.FC<Props> = ({ open, equipamento: initial,
             </label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.tipologia || ''}
               onChange={(e) => setData({ ...data, tipologia: e.target.value })}
               placeholder="Ex: CNC Centro de Maquinação"
@@ -46,7 +46,7 @@ export const DialogEquipamento: React.FC<Props> = ({ open, equipamento: initial,
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Marca</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.marca || ''}
               onChange={(e) => setData({ ...data, marca: e.target.value })}
               placeholder="Ex: Biesse"
@@ -57,7 +57,7 @@ export const DialogEquipamento: React.FC<Props> = ({ open, equipamento: initial,
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Modelo</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.modelo || ''}
               onChange={(e) => setData({ ...data, modelo: e.target.value })}
               placeholder="Ex: Rover A"
@@ -68,7 +68,7 @@ export const DialogEquipamento: React.FC<Props> = ({ open, equipamento: initial,
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Matrícula / N.º Série</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.matrícula || ''}
               onChange={(e) => setData({ ...data, matrícula: e.target.value })}
               placeholder="Ex: SN-2023-9988"
@@ -88,7 +88,7 @@ export const DialogEquipamento: React.FC<Props> = ({ open, equipamento: initial,
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Equipamento
           </button>

@@ -190,11 +190,47 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#7683A3] relative flex flex-col justify-between">
+      {/* Original Background Header Image Banner */}
+      <div
+        className="fixed top-0 left-0 right-0 h-[380px] z-0 pointer-events-none"
+        style={{
+          backgroundImage: 'url(./background_header.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+          backgroundRepeat: 'no-repeat',
+        }}
+      >
+        {/* Subtle overlay */}
+        <div className="absolute inset-0 bg-blue-900/10"></div>
+      </div>
+
+      {/* Top Application Bar Header */}
+      <header className="relative z-10 w-full pt-8 pb-4">
+        <div className="container mx-auto px-4 max-w-6xl flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
+              Relatório de Assistência
+            </h1>
+            <p className="text-blue-100 text-sm font-medium mt-0.5 drop-shadow">
+              Paulo Teixeira Service
+            </p>
+          </div>
+          <div className="hidden sm:block">
+            <img
+              src="./PATEKNIKA_logo_vertical_fundo_branco.png"
+              alt="Pateknika"
+              className="h-14 bg-white/95 p-1 rounded-md shadow-md"
+            />
+          </div>
+        </div>
+      </header>
+
       {/* Toast Alert Notification */}
       {alertMsg && (
-        <div className="fixed top-5 right-5 z-50 flex items-center gap-2 px-4 py-3 rounded-lg shadow-lg text-white font-medium text-sm transition-all animate-in fade-in slide-in-from-top-4"
-          style={{ backgroundColor: alertMsg.type === 'success' ? '#7fa91b' : '#a91b38' }}
+        <div
+          className="fixed top-5 right-5 z-50 flex items-center gap-2 px-4 py-3 rounded-lg shadow-xl text-white font-medium text-sm transition-all animate-in fade-in slide-in-from-top-4"
+          style={{ backgroundColor: alertMsg.type === 'success' ? '#2563eb' : '#a91b38' }}
         >
           {alertMsg.type === 'success' ? <CheckCircle size={18} /> : <AlertCircle size={18} />}
           <span>{alertMsg.text}</span>
@@ -205,15 +241,15 @@ export function App() {
       )}
 
       {/* Main Container */}
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <main className="relative z-10 container mx-auto px-4 py-6 max-w-6xl flex-1">
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           {/* Main Document Preview / Form Sheet */}
           <div className="flex-1 w-full space-y-6">
             <InvoiceSheet invoice={invoice} onEditSection={handleEditSection} />
 
             {/* In-page Tempos Table Container */}
-            <div className="bg-white rounded-lg shadow-lg border border-gray-200 p-6 md:p-8">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-pateknika-green mb-4 flex items-center justify-between">
+            <div className="bg-white rounded-lg shadow-xl border border-gray-200 p-6 md:p-8">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-blue-700 mb-4 flex items-center justify-between">
                 <span>Registo de Tempos & Deslocações</span>
                 <span className="text-xs font-normal text-gray-500 lowercase">
                   ({invoice.temposServico.length} {invoice.temposServico.length === 1 ? 'registo' : 'registos'})
@@ -226,8 +262,8 @@ export function App() {
             </div>
           </div>
 
-          {/* Floating Actions Sidebar - Matching Original Circular Buttons Style */}
-          <div className="w-full lg:w-auto lg:sticky lg:top-8 flex flex-row lg:flex-col items-center justify-center gap-4 bg-white/80 backdrop-blur p-4 rounded-2xl shadow-md border border-gray-200/80">
+          {/* Floating Actions Sidebar - Preserving Original Circular Buttons */}
+          <div className="w-full lg:w-auto lg:sticky lg:top-8 flex flex-row lg:flex-col items-center justify-center gap-4 bg-white/90 backdrop-blur p-4 rounded-2xl shadow-xl border border-gray-200">
             {/* Limpar (Slate) */}
             <div className="relative group flex flex-col items-center">
               <button
@@ -237,46 +273,46 @@ export function App() {
               >
                 <Trash2 size={24} />
               </button>
-              <span className="text-[11px] font-semibold text-gray-600 mt-1">Limpar</span>
+              <span className="text-[11px] font-semibold text-gray-700 mt-1">Limpar</span>
             </div>
 
-            {/* Guardar Rascunho (Pateknika Green) */}
+            {/* Guardar Rascunho (Primary Blue) */}
             <div className="relative group flex flex-col items-center">
               <button
                 onClick={handleGuardarRascunho}
                 title="Guardar Rascunho"
-                className="w-14 h-14 rounded-full bg-[#7fa91b] text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
                 <Save size={24} />
               </button>
-              <span className="text-[11px] font-semibold text-gray-600 mt-1">Guardar</span>
+              <span className="text-[11px] font-semibold text-gray-700 mt-1">Guardar</span>
             </div>
 
-            {/* Carregar Rascunho (Yellow) */}
+            {/* Carregar Rascunho (Yellow #ffcb2f) */}
             <div className="relative group flex flex-col items-center">
               <button
                 onClick={handleCarregarRascunho}
                 title="Carregar Rascunho"
-                className="w-14 h-14 rounded-full bg-[#ffcb2f] text-gray-800 flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-14 h-14 rounded-full bg-[#ffcb2f] text-gray-900 flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
                 <FolderOpen size={24} />
               </button>
-              <span className="text-[11px] font-semibold text-gray-600 mt-1">Carregar</span>
+              <span className="text-[11px] font-semibold text-gray-700 mt-1">Carregar</span>
             </div>
 
-            {/* Pré-visualizar PDF */}
+            {/* Pré-visualizar PDF (Sky/Indigo Blue) */}
             <div className="relative group flex flex-col items-center">
               <button
                 onClick={handlePreviewPDF}
                 title="Pré-visualizar PDF"
-                className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
+                className="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-all"
               >
                 <Eye size={24} />
               </button>
-              <span className="text-[11px] font-semibold text-gray-600 mt-1">Pré-ver</span>
+              <span className="text-[11px] font-semibold text-gray-700 mt-1">Pré-ver</span>
             </div>
 
-            {/* Download PDF (Dark Gray / Slate) */}
+            {/* Download PDF (Slate #475569) */}
             <div className="relative group flex flex-col items-center">
               <button
                 onClick={handleDownloadPDF}
@@ -285,10 +321,10 @@ export function App() {
               >
                 <Download size={24} />
               </button>
-              <span className="text-[11px] font-semibold text-gray-600 mt-1">PDF</span>
+              <span className="text-[11px] font-semibold text-gray-700 mt-1">PDF</span>
             </div>
 
-            {/* Enviar Registo (Crimson Red) */}
+            {/* Enviar Registo (Crimson Red #a91b38) */}
             <div className="relative group flex flex-col items-center">
               <button
                 onClick={handleSendEmail}
@@ -300,7 +336,7 @@ export function App() {
               >
                 <Send size={24} />
               </button>
-              <span className="text-[11px] font-semibold text-gray-600 mt-1">
+              <span className="text-[11px] font-semibold text-gray-700 mt-1">
                 {isSending ? 'A enviar...' : 'Enviar'}
               </span>
             </div>
@@ -312,7 +348,7 @@ export function App() {
               <button
                 onClick={() => setOpenModal('emailSettings')}
                 title="Configurações de E-mail"
-                className="w-11 h-11 rounded-full bg-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-300 flex items-center justify-center shadow transition-all"
+                className="w-11 h-11 rounded-full bg-gray-100 text-gray-600 hover:text-blue-600 hover:bg-gray-200 flex items-center justify-center shadow border border-gray-200 transition-all"
               >
                 <Settings size={20} />
               </button>
@@ -320,14 +356,14 @@ export function App() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       {/* PDF Preview Modal */}
       {previewPdfUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between px-6 py-3 border-b border-gray-200 bg-gray-50">
-              <h3 className="font-bold text-gray-800 text-sm">Pré-visualização do Relatório (PDF)</h3>
+              <h3 className="font-bold text-gray-800 text-sm">Pré-visualização do Relatório (PDF Original)</h3>
               <button
                 onClick={() => {
                   URL.revokeObjectURL(previewPdfUrl);

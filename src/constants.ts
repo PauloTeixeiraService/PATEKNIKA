@@ -44,11 +44,8 @@ export const initialInvoiceData: IInvoice = {
 };
 
 export const defaultEmailSettings: IEmailSettings = {
-  serviceId: '',
-  templateId: '',
-  publicKey: '',
   defaultEmail: 'pauloteixeira.servicos99@gmail.com',
-  customApiUrl: ''
+  googleScriptUrl: ''
 };
 
 export const PATEKNIKA_FOOTER_TEXT = 

@@ -146,7 +146,7 @@ export async function createInvoicePDF(invoice: IInvoice, invoiceNumber?: string
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(20);
   doc.setTextColor(30, 30, 30);
-  doc.text('RELATÓRIO', margin, y);
+  doc.text('RELATÓRIO', margin + 5, y+5);
   y += 6;
 
   // Identification Box (matches original #F7FBFF box with Nº de identificação)

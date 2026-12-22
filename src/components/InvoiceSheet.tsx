@@ -1,6 +1,6 @@
 import React from 'react';
 import { IInvoice } from '../types';
-import { calculateHours, formatDateDisplay, formatTimeDisplay } from '../pdfGenerator';
+import { formatDateDisplay } from '../pdfGenerator';
 import { PATEKNIKA_FOOTER_TEXT } from '../constants';
 import { Edit3 } from 'lucide-react';
 
@@ -16,10 +16,6 @@ export const InvoiceSheet: React.FC<Props> = ({ invoice, onEditSection }) => {
   const hasServicos = Boolean(invoice.servicosEfetuados.descricaoServico);
   const hasMateriais = Boolean(invoice.materiais.materialAplicado || invoice.materiais.materialParaOrcamentar);
   const hasValidacoes = Boolean(invoice.validacoes.nomePessoa || invoice.validacoes.validadoEm);
-
-  const totalHoras = invoice.temposServico.reduce((sum, t) => sum + calculateHours(t.inicio, t.fim), 0);
-  const totalKmIda = invoice.temposServico.reduce((sum, t) => sum + (Number(t.kmIda) || 0), 0);
-  const totalKmVolta = invoice.temposServico.reduce((sum, t) => sum + (Number(t.kmVolta) || 0), 0);
 
   return (
     <div className="bg-white rounded-lg shadow-lg border border-gray-200 w-full max-w-4xl mx-auto p-6 md:p-10 text-gray-800 transition-all">

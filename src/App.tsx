@@ -11,7 +11,6 @@ import { DialogServicosEfetuados } from './components/DialogServicosEfetuados';
 import { DialogMateriais } from './components/DialogMateriais';
 import { DialogValidacoes } from './components/DialogValidacoes';
 import { DialogEmailSettings } from './components/DialogEmailSettings';
-import emailjs from '@emailjs/browser';
 import {
   Trash2,
   Save,
@@ -135,47 +134,65 @@ export function App() {
       const invNum = generateInvoiceNumber();
       const doc = await createInvoicePDF(invoice, invNum);
       const fileName = `relatorio_Nr_${invNum}.pdf`;
-      const pdfBase64 = doc.output('datauristring');
+      const pdfBlob = doc.output('blob');
+      const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
-      // Check if EmailJS is configured
-      if (emailSettings.serviceId && emailSettings.templateId && emailSettings.publicKey) {
-        const templateParams = {
-          to_email: invoice.cliente.email,
-          to_name: invoice.cliente.nome || 'Estimado(a) Cliente',
-          cc_email: emailSettings.defaultEmail,
-          report_number: invNum,
-          client_name: invoice.cliente.nome,
-          equipment: `${invoice.equipamento.tipologia || ''} ${invoice.equipamento.marca || ''} ${invoice.equipamento.modelo || ''}`.trim(),
-          content_attachment: pdfBase64,
-          file_name: fileName,
-        };
+      // 1. If custom API URL (e.g. Vercel backend / Cloudflare Worker) is provided
+      if (emailSettings.customApiUrl && emailSettings.customApiUrl.trim() !== '') {
+        const formData = new FormData();
+        formData.append('file', pdfFile);
+        formData.append('email', invoice.cliente.email);
+        if (emailSettings.defaultEmail) {
+          formData.append('cc', emailSettings.defaultEmail);
+        }
 
-        await emailjs.send(
-          emailSettings.serviceId,
-          emailSettings.templateId,
-          templateParams,
-          emailSettings.publicKey
-        );
+        const resp = await fetch(emailSettings.customApiUrl, {
+          method: 'POST',
+          body: formData,
+        });
 
-        showAlert(`Relatório enviado com sucesso por e-mail para ${invoice.cliente.email}!`);
-      } else {
-        // Fallback: Download the PDF immediately and open mail client (mailto)
-        doc.save(fileName);
+        if (!resp.ok) {
+          throw new Error(`Servidor respondeu com código ${resp.status}`);
+        }
 
-        const subject = encodeURIComponent(`Paulo Teixeira Serviços - Relatório de Assistência N.º ${invNum}`);
-        const body = encodeURIComponent(
-          `Saudações.\n\nEm anexo encontra-se o seu relatório de assistência técnica (ficheiro ${fileName} descarregado).\n\nPaulo Teixeira Serviços / PATEKNIKA`
-        );
-        const to = encodeURIComponent(invoice.cliente.email);
-        const cc = emailSettings.defaultEmail ? `&cc=${encodeURIComponent(emailSettings.defaultEmail)}` : '';
-
-        window.location.href = `mailto:${to}?subject=${subject}&body=${body}${cc}`;
-
-        showAlert('O PDF foi descarregado e o seu e-mail padrão foi aberto com o assunto e destinatário preenchidos!');
+        showAlert(`Relatório enviado com sucesso via API para ${invoice.cliente.email}!`);
+        return;
       }
+
+      // 2. Web Share API (Works natively on Mobile phones, Tablets, and Safari/macOS - attaches actual PDF file directly!)
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({
+            files: [pdfFile],
+            title: `Paulo Teixeira Serviços - Relatório ${invNum}`,
+            text: `Saudações. Em anexo encontra-se o relatório de assistência técnica N.º ${invNum}.\nPara: ${invoice.cliente.email}`,
+          });
+          showAlert('Partilhado com sucesso!');
+          return;
+        } catch (shareErr: any) {
+          // User aborted dialog or sharing failed, fall through to download + mailto
+          if (shareErr.name === 'AbortError') {
+            return;
+          }
+        }
+      }
+
+      // 3. Fallback for Desktop Browsers: Download the PDF immediately and open mailto
+      doc.save(fileName);
+
+      const subject = encodeURIComponent(`Paulo Teixeira Serviços - Relatório de Assistência N.º ${invNum}`);
+      const body = encodeURIComponent(
+        `Saudações.\n\nEm anexo encontra-se o seu relatório de assistência técnica (ficheiro ${fileName} descarregado).\n\nPaulo Teixeira Serviços / PATEKNIKA`
+      );
+      const to = encodeURIComponent(invoice.cliente.email);
+      const cc = emailSettings.defaultEmail ? `&cc=${encodeURIComponent(emailSettings.defaultEmail)}` : '';
+
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}${cc}`;
+
+      showAlert('O PDF foi descarregado e o seu e-mail foi aberto com destinatário e assunto prontos a enviar!');
     } catch (err: any) {
       console.error('Send error:', err);
-      showAlert(`Erro ao enviar: ${err?.text || err?.message || 'Falha no envio'}`, 'error');
+      showAlert(`Erro: ${err?.message || 'Falha no envio'}`, 'error');
     } finally {
       setIsSending(false);
     }

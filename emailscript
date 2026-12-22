@@ -1,0 +1,50 @@
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    
+    // Extract parameters
+    var toEmail = data.to;
+    var clientName = data.clientName || 'Cliente';
+    var reportNumber = data.reportNumber || '';
+    var ccEmail = data.cc || 'pauloteixeira.servicos99@gmail.com';
+    var fileName = data.fileName || ('relatorio_' + reportNumber + '.pdf');
+    var base64Pdf = data.pdfBase64; // Base64 PDF string
+
+    if (!toEmail || !base64Pdf) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: 'error',
+        message: 'Falta o e-mail ou o ficheiro PDF'
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Convert base64 to PDF blob
+    var decoded = Utilities.base64Decode(base64Pdf);
+    var attachment = Utilities.newBlob(decoded, 'application/pdf', fileName);
+
+    // Subject & Body
+    var subject = 'Paulo Teixeira Serviços - Relatório de Assistência N.º ' + reportNumber;
+    var body = 'Saudações.\n\n' +
+               'Em anexo, encontra-se o seu relatório de assistência técnica N.º ' + reportNumber + '.\n\n' +
+               'Cumprimentos,\n' +
+               'Paulo Teixeira Serviços / PATEKNIKA\n' +
+               'Móvel: 964007744 | pateknika@outlook.pt';
+
+    // Send email directly through Paulo Teixeira's Gmail
+    GmailApp.sendEmail(toEmail, subject, body, {
+      cc: ccEmail,
+      attachments: [attachment],
+      name: 'Paulo Teixeira Serviços'
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'success',
+      message: 'Relatório enviado com sucesso!'
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'error',
+      message: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}

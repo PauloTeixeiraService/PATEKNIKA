@@ -45,7 +45,7 @@ export const initialInvoiceData: IInvoice = {
 
 export const defaultEmailSettings: IEmailSettings = {
   defaultEmail: 'pauloteixeira.servicos99@gmail.com',
-  googleScriptUrl: ''
+  googleScriptUrl: 'https://script.google.com/macros/s/AKfycbzW5Y_zZYaouxe6RxeEoXM-2sHbuwBvkvgTjyQARXH33alLsLtadFyqZqKZeW6e4Mq_hQ/exec'
 };
 
 export const PATEKNIKA_FOOTER_TEXT = 

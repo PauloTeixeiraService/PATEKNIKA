@@ -35,56 +35,39 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
           <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800 flex items-start gap-2">
             <Info size={18} className="shrink-0 mt-0.5" />
             <div>
-              Para envio automático direto no GitHub Pages sem servidor próprio, o app utiliza o <strong>EmailJS</strong> (gratuito).
-              Se não configurado, o botão de envio abre seu cliente de e-mail (Outlook / Gmail) com o e-mail e assunto prontos e o PDF descarregado para anexar com 1 clique!
+              <strong>Envio com Anexo 100% Gratuito:</strong>
+              <p className="mt-1">
+                Ao clicar em <strong>Enviar</strong>:
+              </p>
+              <ul className="list-disc list-inside mt-0.5 space-y-0.5">
+                <li>Em telemóveis e tablets: anexa diretamente o ficheiro PDF à app de correio ou WhatsApp (via Web Share).</li>
+                <li>No computador: descarrega o PDF gerado e abre a sua aplicação de correio preenchida.</li>
+                <li>Opcional: se desejar envio 100% em background, configure um endpoint próprio gratuito abaixo (Vercel ou Cloudflare Worker).</li>
+              </ul>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">E-mail de Notificação (CC / Técnico)</label>
+            <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">E-mail Técnico / CC</label>
             <input
               type="email"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none text-sm"
               value={data.defaultEmail}
               onChange={(e) => setData({ ...data, defaultEmail: e.target.value })}
               placeholder="pauloteixeira.servicos99@gmail.com"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">EmailJS Service ID</label>
-              <input
-                type="text"
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-mono"
-                value={data.serviceId}
-                onChange={(e) => setData({ ...data, serviceId: e.target.value })}
-                placeholder="service_xxx"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">EmailJS Template ID</label>
-              <input
-                type="text"
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-mono"
-                value={data.templateId}
-                onChange={(e) => setData({ ...data, templateId: e.target.value })}
-                placeholder="template_xxx"
-              />
-            </div>
-          </div>
-
           <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">EmailJS Public Key</label>
+            <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Endpoint de API (Opcional - Ex: Vercel)</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-mono"
-              value={data.publicKey}
-              onChange={(e) => setData({ ...data, publicKey: e.target.value })}
-              placeholder="pk_xxx..."
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none text-sm font-mono text-xs"
+              value={data.customApiUrl || ''}
+              onChange={(e) => setData({ ...data, customApiUrl: e.target.value })}
+              placeholder="https://mailsender-tau.vercel.app/sendPdf"
             />
-            <p className="text-[11px] text-gray-500 mt-1">Configurado uma vez e guardado com segurança no navegador.</p>
+            <p className="text-[11px] text-gray-500 mt-1">Se preenchido, envia o FormData com o ficheiro PDF e o e-mail diretamente via POST.</p>
           </div>
         </div>
 

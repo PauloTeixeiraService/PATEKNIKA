@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { IInvoice, IEmailSettings } from './types';
 import { initialInvoiceData, defaultEmailSettings } from './constants';
 import { createInvoicePDF, generateInvoiceNumber } from './pdfGenerator';

@@ -41,7 +41,13 @@ export function App() {
     const saved = localStorage.getItem('pateknika_email_settings');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        return {
+          ...defaultEmailSettings,
+          ...parsed,
+          // Always ensure the default URL is used if empty or undefined
+          googleScriptUrl: parsed.googleScriptUrl || defaultEmailSettings.googleScriptUrl,
+        };
       } catch (e) {
         console.warn('Failed to parse email settings', e);
       }
@@ -115,6 +121,15 @@ export function App() {
       const doc = await createInvoicePDF(invoice, invNum);
       const blob = doc.output('blob');
       const url = URL.createObjectURL(blob);
+
+      // On mobile devices (iOS/Android), iframes cannot render blob PDFs reliably.
+      // Opening in a new tab/window uses the device's native PDF viewer.
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.open(url, '_blank');
+        return;
+      }
+
       setPreviewPdfUrl(url);
     } catch (e: any) {
       console.error(e);
@@ -380,21 +395,31 @@ export function App() {
         </div>
       </main>
 
-      {/* PDF Preview Modal */}
+      {/* PDF Preview Modal (Desktop) */}
       {previewPdfUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between px-6 py-3 border-b border-gray-200 bg-gray-50">
               <h3 className="font-bold text-gray-800 text-sm">Pré-visualização do Relatório (PDF Original)</h3>
-              <button
-                onClick={() => {
-                  URL.revokeObjectURL(previewPdfUrl);
-                  setPreviewPdfUrl(null);
-                }}
-                className="text-gray-500 hover:text-gray-800 p-1"
-              >
-                <X size={22} />
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href={previewPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 px-2.5 py-1 rounded border border-blue-200 hover:bg-blue-50 transition-colors"
+                >
+                  Abrir noutra aba
+                </a>
+                <button
+                  onClick={() => {
+                    URL.revokeObjectURL(previewPdfUrl);
+                    setPreviewPdfUrl(null);
+                  }}
+                  className="text-gray-500 hover:text-gray-800 p-1"
+                >
+                  <X size={22} />
+                </button>
+              </div>
             </div>
             <iframe
               src={previewPdfUrl}

@@ -33,7 +33,7 @@ export const DialogValidacoes: React.FC<Props> = ({ open, validacoes: initial, o
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Nome da Pessoa que Valida</label>
             <input
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.nomePessoa || ''}
               onChange={(e) => setData({ ...data, nomePessoa: e.target.value })}
               placeholder="Nome do responsável"
@@ -44,7 +44,7 @@ export const DialogValidacoes: React.FC<Props> = ({ open, validacoes: initial, o
             <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Validado Em</label>
             <input
               type="date"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-pateknika-green focus:border-pateknika-green outline-none text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
               value={data.validadoEm || ''}
               onChange={(e) => setData({ ...data, validadoEm: e.target.value })}
             />
@@ -63,7 +63,7 @@ export const DialogValidacoes: React.FC<Props> = ({ open, validacoes: initial, o
               onSave(data);
               onClose();
             }}
-            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-pateknika-green rounded hover:bg-pateknika-green-dark"
+            className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors shadow-sm"
           >
             <Check size={16} /> Guardar Validações
           </button>

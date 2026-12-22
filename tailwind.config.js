@@ -8,6 +8,9 @@ export default {
     extend: {
       colors: {
         pateknika: {
+          blue: '#1976d2',
+          'blue-dark': '#1565c0',
+          'blue-light': '#4790FF',
           green: '#7fa91b',
           'green-dark': '#6d9217',
           yellow: '#ffcb2f',

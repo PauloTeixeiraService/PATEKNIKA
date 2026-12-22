@@ -31,20 +31,31 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
           </button>
         </div>
 
-        <div className="p-6 space-y-4">
+        <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
           <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800 flex items-start gap-2">
             <Info size={18} className="shrink-0 mt-0.5" />
             <div>
-              <strong>Envio com Anexo 100% Gratuito:</strong>
+              <strong>Envio 100% Gratuito via Gmail (Google Apps Script):</strong>
               <p className="mt-1">
-                Ao clicar em <strong>Enviar</strong>:
+                Ao configurar o seu Webhook do Google Apps Script, os relatórios são enviados <strong>diretamente a partir da conta Gmail oficial ({data.defaultEmail})</strong> com o PDF anexo.
               </p>
-              <ul className="list-disc list-inside mt-0.5 space-y-0.5">
-                <li>Em telemóveis e tablets: anexa diretamente o ficheiro PDF à app de correio ou WhatsApp (via Web Share).</li>
-                <li>No computador: descarrega o PDF gerado e abre a sua aplicação de correio preenchida.</li>
-                <li>Opcional: se desejar envio 100% em background, configure um endpoint próprio gratuito abaixo (Vercel ou Cloudflare Worker).</li>
-              </ul>
             </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">
+              URL da Aplicação Web do Google Apps Script
+            </label>
+            <input
+              type="text"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none text-xs font-mono"
+              value={data.googleScriptUrl || ''}
+              onChange={(e) => setData({ ...data, googleScriptUrl: e.target.value })}
+              placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+            />
+            <p className="text-[11px] text-gray-500 mt-1">
+              Cole o link de implementação obtido em <em>script.google.com</em>.
+            </p>
           </div>
 
           <div>
@@ -56,18 +67,6 @@ export const DialogEmailSettings: React.FC<Props> = ({ open, settings: initial, 
               onChange={(e) => setData({ ...data, defaultEmail: e.target.value })}
               placeholder="pauloteixeira.servicos99@gmail.com"
             />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase mb-1">Endpoint de API (Opcional - Ex: Vercel)</label>
-            <input
-              type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none text-sm font-mono text-xs"
-              value={data.customApiUrl || ''}
-              onChange={(e) => setData({ ...data, customApiUrl: e.target.value })}
-              placeholder="https://mailsender-tau.vercel.app/sendPdf"
-            />
-            <p className="text-[11px] text-gray-500 mt-1">Se preenchido, envia o FormData com o ficheiro PDF e o e-mail diretamente via POST.</p>
           </div>
         </div>
 

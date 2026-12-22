@@ -127,7 +127,7 @@ export async function createInvoicePDF(invoice: IInvoice, invoiceNumber?: string
   // Header Logo
   if (logoImgData) {
     try {
-      doc.addImage(logoImgData, 'PNG', margin, y, 62, 17);
+      doc.addImage(logoImgData, 'PNG', margin, y, 82, 17);
     } catch {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(22);
